@@ -44,21 +44,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   primary: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.purpleDeep,
   },
   secondary: {
-    backgroundColor: colors.brass,
+    backgroundColor: colors.gold,
   },
   ghost: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: colors.ink,
+    borderColor: colors.purpleSoft,
   },
   danger: {
     backgroundColor: colors.danger,
   },
   pressed: {
-    opacity: 0.85,
+    opacity: 0.88,
     transform: [{ scale: 0.98 }],
   },
   disabled: {
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   label_primary: { color: colors.white },
-  label_secondary: { color: colors.white },
-  label_ghost: { color: colors.ink },
+  label_secondary: { color: colors.ink },
+  label_ghost: { color: colors.purpleDeep },
   label_danger: { color: colors.white },
 });

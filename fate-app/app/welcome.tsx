@@ -9,6 +9,7 @@ import Animated, {
 import { router } from 'expo-router';
 import { Atmosphere } from '@/components/Atmosphere';
 import { FateButton } from '@/components/FateButton';
+import { FateMark } from '@/components/FateMark';
 import { colors, fonts, spacing } from '@/constants/theme';
 import { useFateStore } from '@/store/fateStore';
 
@@ -19,24 +20,24 @@ export default function WelcomeScreen() {
   const body = useSharedValue(0);
 
   useEffect(() => {
-    brand.value = withTiming(1, { duration: 900 });
-    line.value = withDelay(400, withTiming(1, { duration: 700 }));
-    body.value = withDelay(700, withTiming(1, { duration: 700 }));
+    brand.value = withTiming(1, { duration: 1000 });
+    line.value = withDelay(450, withTiming(1, { duration: 800 }));
+    body.value = withDelay(750, withTiming(1, { duration: 750 }));
   }, [brand, line, body]);
 
   const brandStyle = useAnimatedStyle(() => ({
     opacity: brand.value,
-    transform: [{ translateY: (1 - brand.value) * 18 }],
+    transform: [{ translateY: (1 - brand.value) * 14 }],
   }));
 
   const lineStyle = useAnimatedStyle(() => ({
     opacity: line.value,
-    transform: [{ scaleX: 0.4 + line.value * 0.6 }],
+    transform: [{ scaleX: 0.35 + line.value * 0.65 }],
   }));
 
   const bodyStyle = useAnimatedStyle(() => ({
     opacity: body.value,
-    transform: [{ translateY: (1 - body.value) * 12 }],
+    transform: [{ translateY: (1 - body.value) * 10 }],
   }));
 
   const enter = () => {
@@ -45,17 +46,21 @@ export default function WelcomeScreen() {
   };
 
   return (
-    <Atmosphere>
+    <Atmosphere dreamy>
       <View style={styles.content}>
         <View style={styles.hero}>
+          <Animated.View style={bodyStyle}>
+            <FateMark size={48} />
+          </Animated.View>
+          <Animated.Text style={[styles.eyebrow, bodyStyle]}>written in the night</Animated.Text>
           <Animated.Text style={[styles.brand, brandStyle]}>Fate</Animated.Text>
           <Animated.View style={[styles.thread, lineStyle]} />
           <Animated.Text style={[styles.headline, bodyStyle]}>
             Meet in the wild.
           </Animated.Text>
           <Animated.Text style={[styles.sub, bodyStyle]}>
-            Like people you would actually want to run into. When you are out, share
-            location and find where your matches are gathering — no message avalanche.
+            Like people you’d actually want to cross paths with. Share location when you’re
+            out, follow the dots, and let the night do the introducing.
           </Animated.Text>
         </View>
 
@@ -79,27 +84,33 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   hero: {
-    gap: spacing.md,
+    gap: spacing.sm,
     paddingTop: spacing.xxl,
+  },
+  eyebrow: {
+    fontFamily: fonts.displayItalic,
+    fontSize: 15,
+    color: colors.purple,
+    letterSpacing: 0.5,
   },
   brand: {
     fontFamily: fonts.displayBold,
-    fontSize: 72,
+    fontSize: 76,
     color: colors.ink,
     letterSpacing: -1.5,
-    lineHeight: 76,
+    lineHeight: 80,
   },
   thread: {
-    width: 72,
+    width: 64,
     height: 2,
-    backgroundColor: colors.brass,
+    backgroundColor: colors.gold,
     marginVertical: spacing.sm,
   },
   headline: {
     fontFamily: fonts.display,
-    fontSize: 32,
+    fontSize: 30,
     color: colors.inkSoft,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   sub: {
     fontFamily: fonts.body,

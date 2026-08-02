@@ -57,7 +57,7 @@ export function FateMap({ people, venues, locationSharing }: Props) {
             coordinate={{ latitude: p.lat, longitude: p.lng }}
             title={p.name}
             description={p.locationSharing ? 'Sharing location' : 'Last known area'}
-            pinColor={colors.brass}
+            pinColor={colors.gold}
           />
         ))}
       {venues.map((v) => (
@@ -162,10 +162,10 @@ const styles = StyleSheet.create({
     height: 16,
   },
   person: {
-    backgroundColor: colors.brass,
+    backgroundColor: colors.gold,
   },
   venue: {
-    backgroundColor: colors.slate,
+    backgroundColor: colors.purple,
     width: 10,
     height: 10,
   },

@@ -1,30 +1,42 @@
 /**
- * Fate visual system — provisional direction:
- * soft fog/pearl city atmosphere, deep ink, brass “fate thread” accent.
- * Steer with Everett’s feedback (mood / accent / hero feel).
+ * Fate visual system — dreamy, flat, chill.
+ * Astrology-aligned accents (stars, constellation cues) without being a horoscope app.
+ * Palette: soft purple + gold/yellow.
  */
 export const colors = {
-  fog: '#E8E4DC',
-  fogLight: '#F3F0EA',
-  mist: '#D4CFC4',
-  ink: '#1A1F24',
-  inkSoft: '#3A424A',
-  inkMuted: '#6B737C',
-  brass: '#B8893B',
-  brassDeep: '#8F6A2C',
-  brassSoft: '#E8D5A8',
-  slate: '#5C6B7A',
-  slateDeep: '#2C3640',
-  success: '#3D6B5A',
-  danger: '#8B3A3A',
+  /** Soft lilac dusk — primary surface */
+  fog: '#F3EEF8',
+  fogLight: '#F9F6FC',
+  mist: '#E0D6EC',
+  /** Deep plum ink */
+  ink: '#2A1F3D',
+  inkSoft: '#4A3B63',
+  inkMuted: '#7A6D90',
+  /** Gold accents */
+  gold: '#D4A84B',
+  goldDeep: '#B8892E',
+  goldSoft: '#F0DFA8',
+  /** Primary purple accents */
+  purple: '#7B5EA7',
+  purpleDeep: '#5C4580',
+  purpleSoft: '#C9B5E3',
+  /** Legacy aliases used across screens (mapped to new palette) */
+  brass: '#D4A84B',
+  brassDeep: '#B8892E',
+  brassSoft: '#F0DFA8',
+  slate: '#8B7BA3',
+  slateDeep: '#3D3152',
+  success: '#5A8F78',
+  danger: '#A34D5C',
   white: '#FFFFFF',
-  overlay: 'rgba(26, 31, 36, 0.45)',
-  mapWater: '#B8C5CE',
-  mapLand: '#E8E4DC',
-  mapRoad: '#C9C3B8',
-  pinLiked: '#B8893B',
-  pinMutual: '#3D6B5A',
-  pinVenue: '#5C6B7A',
+  overlay: 'rgba(42, 31, 61, 0.48)',
+  mapWater: '#D4CBE6',
+  mapLand: '#F3EEF8',
+  mapRoad: '#E0D6EC',
+  pinLiked: '#D4A84B',
+  pinMutual: '#7B5EA7',
+  pinVenue: '#8B7BA3',
+  star: 'rgba(212, 168, 75, 0.55)',
 } as const;
 
 export const fonts = {

@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   brand: {
     fontFamily: fonts.displayBold,
     fontSize: 28,
-    color: colors.brass,
+    color: colors.gold,
     letterSpacing: -0.5,
   },
   name: {
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   thread: {
     width: 48,
     height: 2,
-    backgroundColor: colors.brass,
+    backgroundColor: colors.gold,
     marginVertical: spacing.md,
   },
   section: {
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   tag: {
     borderBottomWidth: 1.5,
-    borderBottomColor: colors.brassSoft,
+    borderBottomColor: colors.goldSoft,
     paddingBottom: 2,
   },
   tagText: {

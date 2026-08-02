@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   rowAccent: {
     width: 3,
     alignSelf: 'stretch',
-    backgroundColor: colors.brass,
+    backgroundColor: colors.gold,
     marginRight: spacing.md,
   },
   rowBody: {
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   offer: {
     fontFamily: fonts.displayItalic,
     fontSize: 15,
-    color: colors.brassDeep,
+    color: colors.goldDeep,
     marginTop: 4,
   },
   scan: {
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   modalBrand: {
     fontFamily: fonts.displayBold,
     fontSize: 22,
-    color: colors.brass,
+    color: colors.gold,
   },
   modalTitle: {
     fontFamily: fonts.displayBold,
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderBottomWidth: 1.5,
-    borderBottomColor: colors.brass,
+    borderBottomColor: colors.gold,
     paddingVertical: spacing.sm,
     fontFamily: fonts.bodySemi,
     fontSize: 18,

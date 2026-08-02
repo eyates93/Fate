@@ -36,7 +36,7 @@ export default function MapScreen() {
         <View style={styles.header}>
           <Text style={styles.brand}>Nearby</Text>
           <Text style={styles.caption}>
-            Dots are people you liked who are sharing location — go where the night is.
+            Dots are people you liked who are sharing location — follow where the night gathers.
           </Text>
         </View>
 
@@ -52,8 +52,8 @@ export default function MapScreen() {
           <Switch
             value={locationSharing}
             onValueChange={toggleSharing}
-            trackColor={{ false: colors.mist, true: colors.brassSoft }}
-            thumbColor={locationSharing ? colors.brass : colors.inkMuted}
+            trackColor={{ false: colors.mist, true: colors.purpleSoft }}
+            thumbColor={locationSharing ? colors.gold : colors.inkMuted}
           />
         </View>
 
@@ -69,7 +69,7 @@ export default function MapScreen() {
             <View style={styles.mapOverlay}>
               <Text style={styles.overlayTitle}>Location sharing is off</Text>
               <Text style={styles.overlayBody}>
-                Turn it on when you’re out to see brass dots — people you’ve liked who are
+                Turn it on when you’re out to see gold dots — people you’ve liked who are
                 nearby.
               </Text>
             </View>
@@ -78,8 +78,8 @@ export default function MapScreen() {
 
         <View style={styles.legend}>
           <LegendDot color={colors.ink} label="You" />
-          <LegendDot color={colors.brass} label={`Liked (${visiblePeople.length})`} />
-          <LegendDot color={colors.slate} label="Fate venues" />
+          <LegendDot color={colors.gold} label={`Liked (${visiblePeople.length})`} />
+          <LegendDot color={colors.purple} label="Fate venues" />
           <Text style={styles.mutual}>
             {mutualIds.length} mutual match{mutualIds.length === 1 ? '' : 'es'}
           </Text>
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   hint: {
     fontFamily: fonts.body,
     fontSize: 12,
-    color: colors.brassDeep,
+    color: colors.purple,
     paddingHorizontal: spacing.sm,
     marginBottom: spacing.sm,
   },
