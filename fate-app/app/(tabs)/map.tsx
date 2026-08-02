@@ -36,7 +36,7 @@ export default function MapScreen() {
         <View style={styles.header}>
           <Text style={styles.brand}>Nearby</Text>
           <Text style={styles.caption}>
-            Dots are people you liked who are sharing location — follow where the night gathers.
+            Dots are people you liked who are sharing location — follow where dusk gathers.
           </Text>
         </View>
 
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   },
   mapOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(243,240,234,0.82)',
+    backgroundColor: 'rgba(251,241,230,0.82)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.lg,

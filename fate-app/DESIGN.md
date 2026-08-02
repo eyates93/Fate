@@ -2,10 +2,11 @@
 
 ## Direction (locked for now)
 
-- **Mood:** dreamy, flat, chill — serendipity at night, not neon club
+- **Mood:** warm **golden-hour dusk** — dreamy, flat, chill; serendipity as the light softens
 - **Astrology:** aligned in *feeling* (stars, chance alignment) — not a horoscope product
-- **Palette:** soft lilac surfaces (`#F3EEF8`), plum ink (`#2A1F3D`), purple (`#7B5EA7`), gold (`#D4A84B`)
+- **Palette:** peach dusk surfaces (`#F6E8D8`), plum ink (`#2A1F35`), honey gold (`#E0A83A`), dusk purple (`#7A5B9E`)
 - **Type:** Cormorant Garamond (Fate wordmark / headlines) + Outfit (UI)
+- **Atmosphere:** amber sun glow + soft rose horizon + purple dusk settling in
 
 ## Logo brainstorm
 

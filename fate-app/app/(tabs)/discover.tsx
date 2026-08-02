@@ -54,7 +54,7 @@ export default function DiscoverScreen() {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.brand}>Fate</Text>
-          <Text style={styles.caption}>Choose who you’d want the night to cross paths with.</Text>
+          <Text style={styles.caption}>Choose who you’d want to meet as the light softens.</Text>
         </View>
 
         <View style={styles.stage}>

@@ -52,15 +52,15 @@ export default function WelcomeScreen() {
           <Animated.View style={bodyStyle}>
             <FateMark size={48} />
           </Animated.View>
-          <Animated.Text style={[styles.eyebrow, bodyStyle]}>written in the night</Animated.Text>
+          <Animated.Text style={[styles.eyebrow, bodyStyle]}>golden-hour dusk</Animated.Text>
           <Animated.Text style={[styles.brand, brandStyle]}>Fate</Animated.Text>
           <Animated.View style={[styles.thread, lineStyle]} />
           <Animated.Text style={[styles.headline, bodyStyle]}>
             Meet in the wild.
           </Animated.Text>
           <Animated.Text style={[styles.sub, bodyStyle]}>
-            Like people you’d actually want to cross paths with. Share location when you’re
-            out, follow the dots, and let the night do the introducing.
+            Like people you’d actually want to cross paths with. Share location when the
+            light softens, follow the gold dots, and let dusk do the introducing.
           </Animated.Text>
         </View>
 
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   eyebrow: {
     fontFamily: fonts.displayItalic,
     fontSize: 15,
-    color: colors.purple,
+    color: colors.goldDeep,
     letterSpacing: 0.5,
   },
   brand: {

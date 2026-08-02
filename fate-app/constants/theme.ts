@@ -1,42 +1,46 @@
 /**
- * Fate visual system — dreamy, flat, chill.
- * Astrology-aligned accents (stars, constellation cues) without being a horoscope app.
- * Palette: soft purple + gold/yellow.
+ * Fate visual system — warm golden-hour dusk, flat & chill.
+ * Astrology-aligned accents (stars, chance) without being a horoscope app.
+ * Warm amber/peach light into soft dusk purple + gold.
  */
 export const colors = {
-  /** Soft lilac dusk — primary surface */
-  fog: '#F3EEF8',
-  fogLight: '#F9F6FC',
-  mist: '#E0D6EC',
-  /** Deep plum ink */
-  ink: '#2A1F3D',
-  inkSoft: '#4A3B63',
-  inkMuted: '#7A6D90',
-  /** Gold accents */
-  gold: '#D4A84B',
-  goldDeep: '#B8892E',
-  goldSoft: '#F0DFA8',
-  /** Primary purple accents */
-  purple: '#7B5EA7',
-  purpleDeep: '#5C4580',
-  purpleSoft: '#C9B5E3',
-  /** Legacy aliases used across screens (mapped to new palette) */
-  brass: '#D4A84B',
-  brassDeep: '#B8892E',
-  brassSoft: '#F0DFA8',
-  slate: '#8B7BA3',
-  slateDeep: '#3D3152',
+  /** Warm dusk peach — primary surface */
+  fog: '#F6E8D8',
+  fogLight: '#FBF1E6',
+  mist: '#E8D4C0',
+  /** Deep dusk plum ink */
+  ink: '#2A1F35',
+  inkSoft: '#4A3A52',
+  inkMuted: '#7A6B78',
+  /** Honey gold */
+  gold: '#E0A83A',
+  goldDeep: '#C48A22',
+  goldSoft: '#F3D89A',
+  /** Dusk purple accents */
+  purple: '#7A5B9E',
+  purpleDeep: '#5A4278',
+  purpleSoft: '#C9B4DE',
+  /** Warm sky accents */
+  amber: '#E8B86A',
+  amberSoft: 'rgba(232, 184, 106, 0.35)',
+  roseDusk: 'rgba(214, 148, 150, 0.22)',
+  /** Legacy aliases */
+  brass: '#E0A83A',
+  brassDeep: '#C48A22',
+  brassSoft: '#F3D89A',
+  slate: '#8B7498',
+  slateDeep: '#3A2E48',
   success: '#5A8F78',
   danger: '#A34D5C',
   white: '#FFFFFF',
-  overlay: 'rgba(42, 31, 61, 0.48)',
-  mapWater: '#D4CBE6',
-  mapLand: '#F3EEF8',
-  mapRoad: '#E0D6EC',
-  pinLiked: '#D4A84B',
-  pinMutual: '#7B5EA7',
-  pinVenue: '#8B7BA3',
-  star: 'rgba(212, 168, 75, 0.55)',
+  overlay: 'rgba(42, 31, 53, 0.48)',
+  mapWater: '#D4C6E0',
+  mapLand: '#F6E8D8',
+  mapRoad: '#E8D4C0',
+  pinLiked: '#E0A83A',
+  pinMutual: '#7A5B9E',
+  pinVenue: '#8B7498',
+  star: 'rgba(224, 168, 58, 0.55)',
 } as const;
 
 export const fonts = {
