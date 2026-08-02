@@ -6,23 +6,48 @@ type Props = {
 };
 
 /**
- * Provisional mark while we decide on a logo.
- * Concept: three stars on a soft arc — chance alignment, not a zodiac chart.
+ * Provisional mark: crescent moon + gold fleck — fate at dusk.
  */
 export function FateMark({ size = 40 }: Props) {
   const s = size;
+  const cut = s * 0.78;
   return (
     <View style={[styles.wrap, { width: s, height: s }]} accessibilityLabel="Fate mark">
-      <View style={[styles.arc, { width: s * 0.72, height: s * 0.72, borderRadius: s }]} />
-      <View style={[styles.star, styles.a, { width: s * 0.14, height: s * 0.14 }]} />
       <View
         style={[
-          styles.star,
-          styles.b,
-          { width: s * 0.1, height: s * 0.1, backgroundColor: colors.gold },
+          styles.disc,
+          {
+            width: s,
+            height: s,
+            borderRadius: s / 2,
+            backgroundColor: colors.goldSoft,
+          },
         ]}
       />
-      <View style={[styles.star, styles.c, { width: s * 0.12, height: s * 0.12 }]} />
+      <View
+        style={[
+          styles.cut,
+          {
+            width: cut,
+            height: cut,
+            borderRadius: cut / 2,
+            top: s * 0.04,
+            left: s * 0.24,
+            backgroundColor: colors.fog,
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.fleck,
+          {
+            width: s * 0.12,
+            height: s * 0.12,
+            top: s * 0.16,
+            left: s * 0.1,
+          },
+        ]}
+      />
     </View>
   );
 }
@@ -32,19 +57,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  arc: {
-    borderWidth: 1.5,
-    borderColor: colors.purpleSoft,
-    borderBottomColor: 'transparent',
-    borderLeftColor: 'transparent',
-    transform: [{ rotate: '-35deg' }],
+  disc: {
+    position: 'absolute',
   },
-  star: {
+  cut: {
+    position: 'absolute',
+  },
+  fleck: {
     position: 'absolute',
     borderRadius: 99,
-    backgroundColor: colors.purple,
+    backgroundColor: colors.gold,
   },
-  a: { top: '18%', left: '22%' },
-  b: { top: '38%', right: '20%' },
-  c: { bottom: '22%', left: '40%' },
 });

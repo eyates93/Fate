@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     left: spacing.md,
     right: spacing.md,
     bottom: spacing.xl,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.purpleDeep,
     padding: spacing.md,
     borderRadius: 14,
   },

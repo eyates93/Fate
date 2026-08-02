@@ -33,7 +33,7 @@ Then press `i` for iOS Simulator (macOS + Xcode), or scan the QR code with **Exp
 
 ### Design
 
-Dreamy **golden-hour dusk** — warm peach surfaces, honey gold + dusk purple accents, lightly astrology-aligned (stars / chance) without being a horoscope app. Logo directions and palette notes live in [fate-app/DESIGN.md](fate-app/DESIGN.md).
+Dreamy **dark purple dusk** — deep plum surfaces, white type, honey gold + crescent moon. Logo directions and palette notes live in [fate-app/DESIGN.md](fate-app/DESIGN.md).
 
 ### Stack
 

@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.45)',
+    backgroundColor: 'rgba(155, 123, 196, 0.12)',
     borderRadius: radii.md,
     overflow: 'hidden',
     paddingVertical: spacing.md,

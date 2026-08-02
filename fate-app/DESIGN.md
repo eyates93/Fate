@@ -2,11 +2,11 @@
 
 ## Direction (locked for now)
 
-- **Mood:** warm **golden-hour dusk** — dreamy, flat, chill; serendipity as the light softens
-- **Astrology:** aligned in *feeling* (stars, chance alignment) — not a horoscope product
-- **Palette:** peach dusk surfaces (`#F6E8D8`), plum ink (`#2A1F35`), honey gold (`#E0A83A`), dusk purple (`#7A5B9E`)
+- **Mood:** dark purple dusk — dreamy, flat, chill; crescent moon + gold accents
+- **Astrology:** aligned in *feeling* (moon, stars, chance) — not a horoscope product
+- **Palette:** deep purple surfaces (`#160E24`), white type, honey gold (`#E0A83A`), soft purple (`#9B7BC4`)
 - **Type:** Cormorant Garamond (Fate wordmark / headlines) + Outfit (UI)
-- **Atmosphere:** amber sun glow + soft rose horizon + purple dusk settling in
+- **Atmosphere:** dark plum wash, violet glows, crescent moon with gold fleck, star dust
 
 ## Logo brainstorm
 
@@ -20,9 +20,9 @@ Three dots on a soft arc — two purple, one gold. Reads as “paths crossing,�
 A single gold star with a thin purple line weaving through — the “thread of fate.”  
 **Pros:** literal brand metaphor. **Cons:** can look like sewing / craft if the line is too thick.
 
-### 3. Crescent + wordmark
-Soft crescent (or partial moon) tucked behind the **F** in Cormorant. Wordmark does the heavy lifting.  
-**Pros:** dreamy, feminine-leaning without being exclusive. **Cons:** moon cues can tip too mystical.
+### 3. Crescent + wordmark (in use)
+Soft crescent with a gold fleck — also the atmospheric moon on screens. Wordmark does the heavy lifting.  
+**Pros:** dreamy, on-brand with dark purple dusk. **Cons:** moon cues can tip too mystical if overused.
 
 ### 4. Constellation “F”
 Five points that loosely suggest an F when connected — only visible as a letter up close.  
@@ -37,4 +37,4 @@ A thin purple ring with one gold fleck at ~2 o’clock — “almost meeting.”
 **Pros:** very chill / flat. **Cons:** may need the word **Fate** next to it always.
 
 ### Recommendation to try next
-Ship **#1 (aligned stars)** as the interim mark (already in `FateMark`), and explore **#2** and **#5** as icon variants. Avoid full zodiac wheels, sunburst mandalas, or crystal-ball tropes — they fight the “meet in the wild” story.
+Ship **#3 (crescent + gold)** as the interim mark (in `FateMark` + Atmosphere moon). Keep exploring **#2** and **#5** as icon variants. Avoid full zodiac wheels or crystal-ball tropes.

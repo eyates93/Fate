@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   label_primary: { color: colors.white },
-  label_secondary: { color: colors.ink },
-  label_ghost: { color: colors.purpleDeep },
+  label_secondary: { color: '#1A1228' },
+  label_ghost: { color: colors.white },
   label_danger: { color: colors.white },
 });

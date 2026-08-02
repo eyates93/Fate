@@ -1,46 +1,46 @@
 /**
- * Fate visual system — warm golden-hour dusk, flat & chill.
- * Astrology-aligned accents (stars, chance) without being a horoscope app.
- * Warm amber/peach light into soft dusk purple + gold.
+ * Fate visual system — dark purple dusk, flat & chill.
+ * More purple, darker surfaces, white type, gold accents + crescent moon.
+ * Astrology-aligned feeling without being a horoscope app.
  */
 export const colors = {
-  /** Warm dusk peach — primary surface */
-  fog: '#F6E8D8',
-  fogLight: '#FBF1E6',
-  mist: '#E8D4C0',
-  /** Deep dusk plum ink */
-  ink: '#2A1F35',
-  inkSoft: '#4A3A52',
-  inkMuted: '#7A6B78',
-  /** Honey gold */
+  /** Deep purple night — primary surface */
+  fog: '#160E24',
+  fogLight: '#1F1532',
+  mist: '#342448',
+  /** White / light text on dark */
+  ink: '#FFFFFF',
+  inkSoft: '#E4DCF0',
+  inkMuted: '#A898BC',
+  /** Honey gold accents */
   gold: '#E0A83A',
   goldDeep: '#C48A22',
   goldSoft: '#F3D89A',
-  /** Dusk purple accents */
-  purple: '#7A5B9E',
-  purpleDeep: '#5A4278',
+  /** Purple accents (richer than surfaces) */
+  purple: '#9B7BC4',
+  purpleDeep: '#6B4D96',
   purpleSoft: '#C9B4DE',
-  /** Warm sky accents */
+  /** Soft glows */
   amber: '#E8B86A',
-  amberSoft: 'rgba(232, 184, 106, 0.35)',
-  roseDusk: 'rgba(214, 148, 150, 0.22)',
+  amberSoft: 'rgba(224, 168, 58, 0.22)',
+  roseDusk: 'rgba(154, 100, 160, 0.2)',
   /** Legacy aliases */
   brass: '#E0A83A',
   brassDeep: '#C48A22',
   brassSoft: '#F3D89A',
   slate: '#8B7498',
-  slateDeep: '#3A2E48',
-  success: '#5A8F78',
-  danger: '#A34D5C',
+  slateDeep: '#2A1C3C',
+  success: '#7CB89A',
+  danger: '#D46A78',
   white: '#FFFFFF',
-  overlay: 'rgba(42, 31, 53, 0.48)',
-  mapWater: '#D4C6E0',
-  mapLand: '#F6E8D8',
-  mapRoad: '#E8D4C0',
+  overlay: 'rgba(10, 6, 18, 0.72)',
+  mapWater: '#2A2040',
+  mapLand: '#1A122C',
+  mapRoad: '#2E223F',
   pinLiked: '#E0A83A',
-  pinMutual: '#7A5B9E',
-  pinVenue: '#8B7498',
-  star: 'rgba(224, 168, 58, 0.55)',
+  pinMutual: '#9B7BC4',
+  pinVenue: '#C9B4DE',
+  star: 'rgba(224, 168, 58, 0.65)',
 } as const;
 
 export const fonts = {

@@ -50,22 +50,22 @@ export default function WelcomeScreen() {
       <View style={styles.content}>
         <View style={styles.hero}>
           <Animated.View style={bodyStyle}>
-            <FateMark size={48} />
+            <FateMark size={52} />
           </Animated.View>
-          <Animated.Text style={[styles.eyebrow, bodyStyle]}>golden-hour dusk</Animated.Text>
+          <Animated.Text style={[styles.eyebrow, bodyStyle]}>under the crescent</Animated.Text>
           <Animated.Text style={[styles.brand, brandStyle]}>Fate</Animated.Text>
           <Animated.View style={[styles.thread, lineStyle]} />
           <Animated.Text style={[styles.headline, bodyStyle]}>
             Meet in the wild.
           </Animated.Text>
           <Animated.Text style={[styles.sub, bodyStyle]}>
-            Like people you’d actually want to cross paths with. Share location when the
-            light softens, follow the gold dots, and let dusk do the introducing.
+            Like people you’d actually want to cross paths with. Share location when you’re
+            out, follow the gold dots, and let dusk do the introducing.
           </Animated.Text>
         </View>
 
         <Animated.View style={[styles.actions, bodyStyle]}>
-          <FateButton label="Begin" onPress={enter} />
+          <FateButton label="Begin" onPress={enter} variant="secondary" />
           <Text style={styles.footnote}>
             Location sharing is always optional. You control when you appear.
           </Text>
@@ -90,13 +90,13 @@ const styles = StyleSheet.create({
   eyebrow: {
     fontFamily: fonts.displayItalic,
     fontSize: 15,
-    color: colors.goldDeep,
+    color: colors.gold,
     letterSpacing: 0.5,
   },
   brand: {
     fontFamily: fonts.displayBold,
     fontSize: 76,
-    color: colors.ink,
+    color: colors.white,
     letterSpacing: -1.5,
     lineHeight: 80,
   },

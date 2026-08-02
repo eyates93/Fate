@@ -7,17 +7,17 @@ type Props = {
   profile: Profile;
 };
 
-/** Flat dreamy card — golden-hour wash into soft dusk violet */
+/** Flat dreamy card — dusk violet wash into deep plum */
 export function ProfileCard({ profile }: Props) {
-  const hue = 28 + (profile.photoHue % 50);
+  const hue = 265 + (profile.photoHue % 35);
 
   return (
     <View style={styles.card}>
       <LinearGradient
         colors={[
-          `hsl(${hue}, 48%, 68%)`,
-          `hsl(${(hue + 40) % 360}, 32%, 48%)`,
-          `hsl(275, 28%, 34%)`,
+          `hsl(${hue}, 36%, 42%)`,
+          `hsl(${(hue + 20) % 360}, 34%, 28%)`,
+          `hsl(275, 40%, 16%)`,
         ]}
         start={{ x: 0.2, y: 0 }}
         end={{ x: 0.75, y: 1 }}

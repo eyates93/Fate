@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(251,241,230,0.82)',
+    backgroundColor: 'rgba(22, 14, 36, 0.88)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.lg,

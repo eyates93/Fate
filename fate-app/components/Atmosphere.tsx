@@ -4,7 +4,7 @@ import { colors } from '@/constants/theme';
 type Props = {
   children?: React.ReactNode;
   style?: ViewStyle;
-  /** Extra starfield density for hero screens */
+  /** Extra starfield + larger moon for hero screens */
   dreamy?: boolean;
 };
 
@@ -17,18 +17,70 @@ type Star = {
 };
 
 /**
- * Warm golden-hour dusk — flat peach wash, amber sun glow, soft purple horizon.
- * Chill, not neon.
+ * Dark purple dusk — deep plum wash, soft purple glows,
+ * crescent moon with gold accents, chill star dust.
  */
 export function Atmosphere({ children, style, dreamy = false }: Props) {
   return (
     <View style={[styles.root, style]}>
       <View style={styles.wash} />
-      <View style={[styles.glow, styles.sunGlow]} />
-      <View style={[styles.glow, styles.horizonGlow]} />
-      <View style={[styles.glow, styles.duskGlow]} />
+      <View style={[styles.glow, styles.glowViolet]} />
+      <View style={[styles.glow, styles.glowPlum]} />
+      <View style={[styles.glow, styles.glowGold]} />
+      <CrescentMoon dreamy={dreamy} />
       <StarDust dense={dreamy} />
       {children}
+    </View>
+  );
+}
+
+function CrescentMoon({ dreamy }: { dreamy: boolean }) {
+  const size = dreamy ? 120 : 72;
+  const cut = size * 0.82;
+  return (
+    <View
+      pointerEvents="none"
+      style={[
+        styles.moonWrap,
+        dreamy ? styles.moonDreamy : styles.moonCompact,
+        { width: size, height: size },
+      ]}>
+      <View
+        style={[
+          styles.moonDisc,
+          {
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+            backgroundColor: colors.goldSoft,
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.moonCut,
+          {
+            width: cut,
+            height: cut,
+            borderRadius: cut / 2,
+            top: size * 0.02,
+            left: size * 0.22,
+            backgroundColor: colors.fog,
+          },
+        ]}
+      />
+      {/* Soft gold rim fleck */}
+      <View
+        style={[
+          styles.moonFleck,
+          {
+            width: size * 0.08,
+            height: size * 0.08,
+            top: size * 0.18,
+            left: size * 0.08,
+          },
+        ]}
+      />
     </View>
   );
 }
@@ -58,23 +110,23 @@ function StarDust({ dense }: { dense: boolean }) {
 }
 
 const STAR_FIELD: Star[] = [
-  { top: '8%', left: '12%', size: 3, opacity: 0.4, gold: true },
-  { top: '14%', left: '78%', size: 2, opacity: 0.32, gold: false },
-  { top: '22%', left: '88%', size: 3, opacity: 0.38, gold: true },
-  { top: '38%', left: '6%', size: 2, opacity: 0.28, gold: false },
-  { top: '58%', left: '92%', size: 2, opacity: 0.32, gold: true },
-  { top: '72%', left: '18%', size: 3, opacity: 0.25, gold: false },
-  { top: '84%', left: '70%', size: 2, opacity: 0.3, gold: true },
+  { top: '10%', left: '14%', size: 3, opacity: 0.55, gold: true },
+  { top: '16%', left: '72%', size: 2, opacity: 0.4, gold: false },
+  { top: '24%', left: '88%', size: 3, opacity: 0.5, gold: true },
+  { top: '40%', left: '8%', size: 2, opacity: 0.35, gold: false },
+  { top: '55%', left: '90%', size: 2, opacity: 0.42, gold: true },
+  { top: '70%', left: '20%', size: 3, opacity: 0.32, gold: false },
+  { top: '82%', left: '68%', size: 2, opacity: 0.4, gold: true },
 ];
 
 const STAR_FIELD_DENSE: Star[] = [
   ...STAR_FIELD,
-  { top: '18%', left: '42%', size: 2, opacity: 0.22, gold: true },
-  { top: '30%', left: '64%', size: 2, opacity: 0.28, gold: false },
-  { top: '46%', left: '28%', size: 3, opacity: 0.2, gold: true },
-  { top: '64%', left: '55%', size: 2, opacity: 0.26, gold: false },
-  { top: '78%', left: '40%', size: 2, opacity: 0.22, gold: true },
-  { top: '10%', left: '55%', size: 2, opacity: 0.18, gold: false },
+  { top: '18%', left: '48%', size: 2, opacity: 0.3, gold: true },
+  { top: '32%', left: '62%', size: 2, opacity: 0.35, gold: false },
+  { top: '48%', left: '30%', size: 3, opacity: 0.28, gold: true },
+  { top: '62%', left: '52%', size: 2, opacity: 0.32, gold: false },
+  { top: '76%', left: '42%', size: 2, opacity: 0.28, gold: true },
+  { top: '12%', left: '58%', size: 2, opacity: 0.25, gold: false },
 ];
 
 const styles = StyleSheet.create({
@@ -94,29 +146,50 @@ const styles = StyleSheet.create({
     position: 'absolute',
     borderRadius: 200,
   },
-  /** Low sun — warm amber */
-  sunGlow: {
-    width: 340,
-    height: 340,
-    top: -100,
-    right: -90,
-    backgroundColor: 'rgba(232, 184, 106, 0.42)',
+  glowViolet: {
+    width: 360,
+    height: 360,
+    top: -120,
+    right: -100,
+    backgroundColor: 'rgba(107, 77, 150, 0.45)',
   },
-  /** Soft rose along the mid horizon */
-  horizonGlow: {
+  glowPlum: {
     width: 300,
-    height: 220,
-    top: '36%' as DimensionValue,
+    height: 300,
+    bottom: -90,
     left: -100,
-    backgroundColor: 'rgba(214, 148, 150, 0.18)',
+    backgroundColor: 'rgba(74, 40, 110, 0.4)',
   },
-  /** Dusk purple settling in */
-  duskGlow: {
-    width: 320,
-    height: 320,
-    bottom: -80,
-    right: -40,
-    backgroundColor: 'rgba(122, 91, 158, 0.16)',
+  glowGold: {
+    width: 180,
+    height: 180,
+    top: '12%' as DimensionValue,
+    right: '8%' as DimensionValue,
+    backgroundColor: 'rgba(224, 168, 58, 0.12)',
+  },
+  moonWrap: {
+    position: 'absolute',
+    overflow: 'visible',
+  },
+  moonDreamy: {
+    top: 56,
+    right: 28,
+  },
+  moonCompact: {
+    top: 48,
+    right: 20,
+  },
+  moonDisc: {
+    position: 'absolute',
+  },
+  moonCut: {
+    position: 'absolute',
+  },
+  moonFleck: {
+    position: 'absolute',
+    borderRadius: 99,
+    backgroundColor: colors.gold,
+    opacity: 0.85,
   },
   star: {
     position: 'absolute',
