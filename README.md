@@ -37,7 +37,7 @@ Dreamy **golden-hour dusk** — warm peach surfaces, honey gold + dusk purple ac
 
 ### Stack
 
-- Expo SDK 57 + Expo Router  
+- Expo SDK 54 + Expo Router (App Store Expo Go compatible)  
 - TypeScript + Zustand  
 - `react-native-maps` + `expo-location`  
 - Cormorant Garamond + Outfit  

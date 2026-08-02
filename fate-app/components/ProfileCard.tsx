@@ -67,11 +67,19 @@ const styles = StyleSheet.create({
     minHeight: 280,
   },
   photoGrain: {
-    ...StyleSheet.absoluteFill,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: 'rgba(255,255,255,0.05)',
   },
   constellation: {
-    ...StyleSheet.absoluteFill,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   spark: {
     position: 'absolute',

@@ -157,7 +157,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mist,
   },
   mapOverlay: {
-    ...StyleSheet.absoluteFill,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: 'rgba(251,241,230,0.82)',
     alignItems: 'center',
     justifyContent: 'center',
