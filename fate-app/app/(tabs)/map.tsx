@@ -205,6 +205,6 @@ const styles = StyleSheet.create({
     marginLeft: 'auto',
     fontFamily: fonts.bodyMedium,
     fontSize: 12,
-    color: colors.success,
+    color: colors.purple,
   },
 });

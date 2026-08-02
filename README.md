@@ -8,7 +8,7 @@ Fate is an iOS app (Expo / React Native) where you like people you’d actually 
 
 1. **Profile + discover** — deeper interests, swipe/like people you’d meet in the wild  
 2. **No chat-first loop** — mutual interest unlocks proximity, not a message thread  
-3. **Opt-in location** — turn sharing on when you’re out; see brass dots for people you’ve liked who are nearby  
+3. **Opt-in location** — turn sharing on when you’re out; see gold dots for people you’ve liked who are nearby  
 4. **Fate Associates** — cafés, bars, and lounges attract pairs; claim a one-drink / welcome offer together  
 
 ## App (iOS)
@@ -31,16 +31,16 @@ Then press `i` for iOS Simulator (macOS + Xcode), or scan the QR code with **Exp
 | Venues | Open a partner, enter code e.g. `FATE-LANTERN` (needs a mutual match) |
 | You | See likes, mutuals, and sharing status |
 
+### Design
+
+Dreamy, flat, chill — soft purple + gold, lightly astrology-aligned (stars / chance) without being a horoscope app. Logo directions and palette notes live in [fate-app/DESIGN.md](fate-app/DESIGN.md).
+
 ### Stack
 
 - Expo SDK 57 + Expo Router  
 - TypeScript + Zustand  
 - `react-native-maps` + `expo-location`  
 - Cormorant Garamond + Outfit  
-
-### Design direction (provisional)
-
-Soft fog/pearl city atmosphere, deep ink, brass “fate thread” accent. Easy to retune once Everett steers mood / accent / hero feel.
 
 ## Repo layout
 
