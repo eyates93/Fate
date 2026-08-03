@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Fate",
+    "slug": "fate-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "fate",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fateapp.ios",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Fate uses your location only while you choose to share it, so mutual likes can find each other out in the world.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Fate uses your location only while you choose to share it, so mutual likes can find each other out in the world."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#160E24",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.fateapp.android"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Fate uses your location only while you choose to share it, so mutual likes can find each other out in the world."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#160E24"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
