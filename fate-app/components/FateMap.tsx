@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, Text, View, type DimensionValue } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type DimensionValue } from 'react-native';
 import MapView, { Circle, Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import type { Profile, Venue } from '@/data/mock';
 import { USER_LOCATION } from '@/data/mock';
@@ -8,6 +8,7 @@ type Props = {
   people: Profile[];
   venues: Venue[];
   locationSharing: boolean;
+  onVenuePress?: (venue: Venue) => void;
 };
 
 type PctPos = { top: DimensionValue; left: DimensionValue };
@@ -27,10 +28,15 @@ const VENUE_POSITIONS: PctPos[] = [
   { top: '24%', left: '55%' },
 ];
 
-export function FateMap({ people, venues, locationSharing }: Props) {
+export function FateMap({ people, venues, locationSharing, onVenuePress }: Props) {
   if (Platform.OS === 'web') {
     return (
-      <WebMapFallback people={people} venues={venues} locationSharing={locationSharing} />
+      <WebMapFallback
+        people={people}
+        venues={venues}
+        locationSharing={locationSharing}
+        onVenuePress={onVenuePress}
+      />
     );
   }
 
@@ -44,11 +50,11 @@ export function FateMap({ people, venues, locationSharing }: Props) {
         latitudeDelta: 0.045,
         longitudeDelta: 0.045,
       }}
-      userInterfaceStyle="light">
+      userInterfaceStyle="dark">
       <Marker
         coordinate={{ latitude: USER_LOCATION.lat, longitude: USER_LOCATION.lng }}
         title="You"
-        pinColor={colors.ink}
+        pinColor={colors.purpleSoft}
       />
       {locationSharing &&
         people.map((p) => (
@@ -67,21 +73,22 @@ export function FateMap({ people, venues, locationSharing }: Props) {
           title={v.name}
           description={v.offer}
           pinColor={colors.slate}
+          onPress={() => onVenuePress?.(v)}
         />
       ))}
       {locationSharing && (
         <Circle
           center={{ latitude: USER_LOCATION.lat, longitude: USER_LOCATION.lng }}
           radius={900}
-          strokeColor="rgba(184,137,59,0.45)"
-          fillColor="rgba(184,137,59,0.08)"
+          strokeColor="rgba(224,168,58,0.45)"
+          fillColor="rgba(224,168,58,0.08)"
         />
       )}
     </MapView>
   );
 }
 
-function WebMapFallback({ people, venues, locationSharing }: Props) {
+function WebMapFallback({ people, venues, locationSharing, onVenuePress }: Props) {
   return (
     <View style={styles.fallback}>
       <View style={styles.fallbackGrid} />
@@ -109,9 +116,12 @@ function WebMapFallback({ people, venues, locationSharing }: Props) {
       {venues.map((v, i) => {
         const pos = VENUE_POSITIONS[i % VENUE_POSITIONS.length];
         return (
-          <View key={v.id} style={[styles.dot, styles.venue, pos]}>
+          <Pressable
+            key={v.id}
+            onPress={() => onVenuePress?.(v)}
+            style={[styles.dot, styles.venue, pos]}>
             <Text style={styles.dotLabelSmall}>{v.name.split(' ')[0]}</Text>
-          </View>
+          </Pressable>
         );
       })}
     </View>
@@ -161,7 +171,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   you: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.purpleSoft,
     width: 16,
     height: 16,
   },
@@ -170,8 +180,8 @@ const styles = StyleSheet.create({
   },
   venue: {
     backgroundColor: colors.purple,
-    width: 10,
-    height: 10,
+    width: 12,
+    height: 12,
   },
   dotLabel: {
     position: 'absolute',

@@ -7,11 +7,13 @@ type FateState = {
   likedIds: string[];
   passedIds: string[];
   mutualIds: string[];
+  claimedVenueIds: string[];
   deck: Profile[];
   completeOnboarding: () => void;
   setLocationSharing: (on: boolean) => void;
   like: (id: string) => void;
   pass: (id: string) => void;
+  claimVenue: (id: string) => void;
   resetDeck: () => void;
 };
 
@@ -27,6 +29,7 @@ export const useFateStore = create<FateState>((set, get) => ({
   likedIds: [],
   passedIds: [],
   mutualIds: [],
+  claimedVenueIds: [],
   deck: [...PROFILES],
 
   completeOnboarding: () => set({ onboardingDone: true }),
@@ -55,11 +58,18 @@ export const useFateStore = create<FateState>((set, get) => ({
     });
   },
 
+  claimVenue: (id) => {
+    const { claimedVenueIds } = get();
+    if (claimedVenueIds.includes(id)) return;
+    set({ claimedVenueIds: [...claimedVenueIds, id] });
+  },
+
   resetDeck: () =>
     set({
       deck: [...PROFILES],
       likedIds: [],
       passedIds: [],
       mutualIds: [],
+      claimedVenueIds: [],
     }),
 }));

@@ -1,5 +1,6 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { PhotoCarousel } from '@/components/PhotoCarousel';
 import type { Profile } from '@/data/mock';
 import { colors, fonts, radii, spacing } from '@/constants/theme';
 
@@ -7,27 +8,20 @@ type Props = {
   profile: Profile;
 };
 
-/** Flat dreamy card — dusk violet wash into deep plum */
+/** Profile card with swipeable photos */
 export function ProfileCard({ profile }: Props) {
-  const hue = 265 + (profile.photoHue % 35);
-
   return (
     <View style={styles.card}>
-      <LinearGradient
-        colors={[
-          `hsl(${hue}, 36%, 42%)`,
-          `hsl(${(hue + 20) % 360}, 34%, 28%)`,
-          `hsl(275, 40%, 16%)`,
-        ]}
-        start={{ x: 0.2, y: 0 }}
-        end={{ x: 0.75, y: 1 }}
-        style={styles.photo}>
-        <View style={styles.photoGrain} />
-        <View style={styles.constellation}>
-          <View style={[styles.spark, { top: 18, left: 22 }]} />
-          <View style={[styles.spark, styles.sparkGold, { top: 36, left: 48 }]} />
-          <View style={[styles.spark, { top: 28, right: 40 }]} />
-        </View>
+      <View style={styles.photoStage}>
+        {profile.photos?.length ? (
+          <PhotoCarousel photos={profile.photos} height={320} style={styles.carousel} />
+        ) : (
+          <View style={[styles.carousel, styles.fallback]} />
+        )}
+        <LinearGradient
+          colors={['transparent', 'rgba(22,14,36,0.85)']}
+          style={styles.photoFade}
+        />
         <View style={styles.photoMeta}>
           <Text style={styles.distance}>{profile.distanceLabel}</Text>
         </View>
@@ -37,7 +31,7 @@ export function ProfileCard({ profile }: Props) {
           </Text>
           <Text style={styles.looking}>{profile.lookingFor}</Text>
         </View>
-      </LinearGradient>
+      </View>
 
       <View style={styles.body}>
         <Text style={styles.bio}>{profile.bio}</Text>
@@ -60,44 +54,32 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.fogLight,
   },
-  photo: {
-    flex: 1.35,
+  photoStage: {
+    height: 320,
     justifyContent: 'flex-end',
-    padding: spacing.lg,
-    minHeight: 280,
   },
-  photoGrain: {
+  carousel: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    height: 320,
   },
-  constellation: {
+  fallback: {
+    backgroundColor: colors.mist,
+  },
+  photoFade: {
     position: 'absolute',
-    top: 0,
     left: 0,
     right: 0,
     bottom: 0,
-  },
-  spark: {
-    position: 'absolute',
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.55)',
-  },
-  sparkGold: {
-    backgroundColor: colors.goldSoft,
-    width: 3,
-    height: 3,
+    height: 140,
   },
   photoMeta: {
     position: 'absolute',
     top: spacing.md,
     right: spacing.md,
-    backgroundColor: 'rgba(42,31,61,0.28)',
+    backgroundColor: 'rgba(22,14,36,0.45)',
     paddingHorizontal: spacing.sm + 4,
     paddingVertical: spacing.xs + 2,
     borderRadius: radii.sm,
@@ -108,23 +90,28 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   nameBlock: {
+    position: 'absolute',
+    left: spacing.lg,
+    right: spacing.lg,
+    bottom: spacing.md,
     gap: 4,
   },
   name: {
     fontFamily: fonts.displayBold,
-    fontSize: 36,
+    fontSize: 34,
     color: colors.white,
     letterSpacing: -0.5,
   },
   looking: {
     fontFamily: fonts.displayItalic,
-    fontSize: 16,
+    fontSize: 15,
     color: 'rgba(255,255,255,0.9)',
   },
   body: {
     padding: spacing.lg,
     gap: spacing.md,
     backgroundColor: colors.fogLight,
+    flex: 1,
   },
   bio: {
     fontFamily: fonts.body,

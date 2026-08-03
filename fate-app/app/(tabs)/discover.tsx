@@ -1,19 +1,16 @@
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInRight,
-  SlideOutLeft,
-} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Atmosphere } from '@/components/Atmosphere';
 import { FateButton } from '@/components/FateButton';
-import { ProfileCard } from '@/components/ProfileCard';
+import { SwipeableProfile } from '@/components/SwipeableProfile';
 import { colors, fonts, spacing } from '@/constants/theme';
 import { useFateStore } from '@/store/fateStore';
 
 export default function DiscoverScreen() {
+  const insets = useSafeAreaInsets();
   const deck = useFateStore((s) => s.deck);
   const like = useFateStore((s) => s.like);
   const pass = useFateStore((s) => s.pass);
@@ -51,21 +48,22 @@ export default function DiscoverScreen() {
 
   return (
     <Atmosphere>
-      <View style={styles.container}>
+      <View style={[styles.container, { paddingTop: insets.top + spacing.xl + 12 }]}>
         <View style={styles.header}>
           <Text style={styles.brand}>Fate</Text>
-          <Text style={styles.caption}>Choose who you’d want to meet as the light softens.</Text>
+          <Text style={styles.caption}>
+            Swipe right to like · left to pass · or use the buttons
+          </Text>
         </View>
 
         <View style={styles.stage}>
           {current ? (
-            <Animated.View
+            <SwipeableProfile
               key={current.id}
-              entering={SlideInRight.duration(320)}
-              exiting={SlideOutLeft.duration(220)}
-              style={styles.cardWrap}>
-              <ProfileCard profile={current} />
-            </Animated.View>
+              profile={current}
+              onLike={onLike}
+              onPass={onPass}
+            />
           ) : (
             <View style={styles.empty}>
               <Text style={styles.emptyTitle}>Deck clear</Text>
@@ -101,7 +99,6 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: spacing.xl + 8,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.md,
   },
@@ -124,9 +121,6 @@ const styles = StyleSheet.create({
   stage: {
     flex: 1,
     marginBottom: spacing.md,
-  },
-  cardWrap: {
-    flex: 1,
   },
   actions: {
     flexDirection: 'row',

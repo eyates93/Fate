@@ -79,13 +79,13 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xxl + 24,
+    paddingTop: spacing.xxl + 56,
     paddingBottom: spacing.xl,
     justifyContent: 'space-between',
   },
   hero: {
     gap: spacing.sm,
-    paddingTop: spacing.xxl,
+    paddingTop: spacing.lg,
   },
   eyebrow: {
     fontFamily: fonts.displayItalic,

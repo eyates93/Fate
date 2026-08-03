@@ -1,18 +1,22 @@
 import * as Location from 'expo-location';
 import { useState } from 'react';
 import { Platform, StyleSheet, Switch, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FateMap } from '@/components/FateMap';
 import { Atmosphere } from '@/components/Atmosphere';
-import { PROFILES, VENUES } from '@/data/mock';
+import { VenueSheet } from '@/components/VenueSheet';
+import { PROFILES, VENUES, type Venue } from '@/data/mock';
 import { colors, fonts, spacing } from '@/constants/theme';
 import { useFateStore } from '@/store/fateStore';
 
 export default function MapScreen() {
+  const insets = useSafeAreaInsets();
   const locationSharing = useFateStore((s) => s.locationSharing);
   const setLocationSharing = useFateStore((s) => s.setLocationSharing);
   const likedIds = useFateStore((s) => s.likedIds);
   const mutualIds = useFateStore((s) => s.mutualIds);
   const [permissionHint, setPermissionHint] = useState<string | null>(null);
+  const [activeVenue, setActiveVenue] = useState<Venue | null>(null);
 
   const visiblePeople = PROFILES.filter(
     (p) => likedIds.includes(p.id) && p.locationSharing
@@ -32,11 +36,11 @@ export default function MapScreen() {
 
   return (
     <Atmosphere>
-      <View style={styles.container}>
+      <View style={[styles.container, { paddingTop: insets.top + spacing.xl + 12 }]}>
         <View style={styles.header}>
           <Text style={styles.brand}>Nearby</Text>
           <Text style={styles.caption}>
-            Dots are people you liked who are sharing location — follow where dusk gathers.
+            Tap a venue dot for photos and details. Gold dots are people you’ve liked.
           </Text>
         </View>
 
@@ -64,20 +68,19 @@ export default function MapScreen() {
             people={visiblePeople}
             venues={VENUES}
             locationSharing={locationSharing}
+            onVenuePress={setActiveVenue}
           />
           {!locationSharing && (
-            <View style={styles.mapOverlay}>
-              <Text style={styles.overlayTitle}>Location sharing is off</Text>
-              <Text style={styles.overlayBody}>
-                Turn it on when you’re out to see gold dots — people you’ve liked who are
-                nearby.
+            <View style={styles.mapBanner} pointerEvents="none">
+              <Text style={styles.bannerText}>
+                Location sharing off — turn on to see people. Tap venues anytime.
               </Text>
             </View>
           )}
         </View>
 
         <View style={styles.legend}>
-          <LegendDot color={colors.ink} label="You" />
+          <LegendDot color={colors.purpleSoft} label="You" />
           <LegendDot color={colors.gold} label={`Liked (${visiblePeople.length})`} />
           <LegendDot color={colors.purple} label="Fate venues" />
           <Text style={styles.mutual}>
@@ -85,6 +88,8 @@ export default function MapScreen() {
           </Text>
         </View>
       </View>
+
+      <VenueSheet venue={activeVenue} onClose={() => setActiveVenue(null)} />
     </Atmosphere>
   );
 }
@@ -101,7 +106,6 @@ function LegendDot({ color, label }: { color: string; label: string }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: spacing.xl + 8,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.sm,
   },
@@ -156,31 +160,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.mist,
   },
-  mapOverlay: {
+  mapBanner: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(22, 14, 36, 0.88)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-    gap: spacing.sm,
+    top: spacing.sm,
+    left: spacing.sm,
+    right: spacing.sm,
+    backgroundColor: 'rgba(22, 14, 36, 0.82)',
+    borderRadius: 12,
+    padding: spacing.sm + 4,
   },
-  overlayTitle: {
-    fontFamily: fonts.displayBold,
-    fontSize: 24,
-    color: colors.ink,
-    textAlign: 'center',
-  },
-  overlayBody: {
+  bannerText: {
     fontFamily: fonts.body,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.inkMuted,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.inkSoft,
     textAlign: 'center',
-    maxWidth: 280,
   },
   legend: {
     flexDirection: 'row',

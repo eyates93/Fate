@@ -172,11 +172,11 @@ const styles = StyleSheet.create({
     overflow: 'visible',
   },
   moonDreamy: {
-    top: 56,
+    top: 96,
     right: 28,
   },
   moonCompact: {
-    top: 48,
+    top: 84,
     right: 20,
   },
   moonDisc: {
